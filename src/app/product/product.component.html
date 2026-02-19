@@ -1,0 +1,19 @@
+<h2>Products CRUD</h2>
+
+<input [(ngModel)]="newProduct.name" placeholder="Name">
+<input [(ngModel)]="newProduct.price" type="number" placeholder="Price">
+
+<button (click)="save()">
+  {{ editingId ? 'Update' : 'Add' }}
+</button>
+
+<hr>
+
+<ul>
+  <li *ngFor="let p of products">
+    {{p.name}} - {{p.price}}
+
+    <button (click)="edit(p)">Edit</button>
+    <button (click)="delete(p.id!)">Delete</button>
+  </li>
+</ul>
