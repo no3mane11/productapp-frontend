@@ -1,19 +1,78 @@
-<h2>Products CRUD</h2>
+<div class="container">
+  <div class="header">
+    <h1 class="title">
+      <span class="title-icon">🛍️</span>
+      Product Management
+    </h1>
+    <p class="subtitle">Manage your products with style</p>
+  </div>
 
-<input [(ngModel)]="newProduct.name" placeholder="Name">
-<input [(ngModel)]="newProduct.price" type="number" placeholder="Price">
+  <div class="form-card">
+    <h2 class="form-title">
+      {{ editingId ? '✏️ Update Product' : '➕ Add New Product' }}
+    </h2>
+    
+    <div class="form-group">
+      <div class="input-wrapper">
+        <input 
+          [(ngModel)]="newProduct.name" 
+          placeholder=" "
+          class="modern-input"
+          id="productName">
+        <label for="productName" class="floating-label">Product Name</label>
+        <div class="input-border"></div>
+      </div>
 
-<button (click)="save()">
-  {{ editingId ? 'Update' : 'Add' }}
-</button>
+      <div class="input-wrapper">
+        <input 
+          [(ngModel)]="newProduct.price" 
+          type="number" 
+          placeholder=" "
+          class="modern-input"
+          id="productPrice">
+        <label for="productPrice" class="floating-label">Price ($)</label>
+        <div class="input-border"></div>
+      </div>
+    </div>
 
-<hr>
+    <button (click)="save()" class="btn-primary">
+      <span class="btn-text">{{ editingId ? 'Update Product' : 'Add Product' }}</span>
+      <span class="btn-icon">{{ editingId ? '✓' : '+' }}</span>
+    </button>
+  </div>
 
-<ul>
-  <li *ngFor="let p of products">
-    {{p.name}} - {{p.price}}
+  <div class="products-section">
+    <h2 class="section-title">
+      <span class="pulse-dot"></span>
+      Products List
+    </h2>
 
-    <button (click)="edit(p)">Edit</button>
-    <button (click)="delete(p.id!)">Delete</button>
-  </li>
-</ul>
+    <div class="products-grid">
+      <div *ngFor="let p of products" class="product-card">
+        <div class="product-header">
+          <div class="product-icon">📦</div>
+          <div class="product-info">
+            <h3 class="product-name">{{p.name}}</h3>
+            <p class="product-price">${{p.price}}</p>
+          </div>
+        </div>
+        
+        <div class="product-actions">
+          <button (click)="edit(p)" class="btn-edit" title="Edit">
+            <span class="btn-icon-small">✏️</span>
+            Edit
+          </button>
+          <button (click)="delete(p.id!)" class="btn-delete" title="Delete">
+            <span class="btn-icon-small">🗑️</span>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="products.length === 0" class="empty-state">
+      <div class="empty-icon">📭</div>
+      <p class="empty-text">No products yet. Add your first product!</p>
+    </div>
+  </div>
+</div>
